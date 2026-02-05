@@ -1,0 +1,22 @@
+package com.fitness.activityservice.config;
+
+import org.springframework.cloud.client.loadbalancer.LoadBalanced;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.reactive.function.client.WebClient;
+
+// this used for the webclient process for the user and the WebClientConfig is used for the sync and inter- connection between them
+@Configuration
+public class WebClientConfig {
+    @Bean
+    @LoadBalanced
+public WebClient.Builder webClientConfig(){
+    return WebClient.builder();
+    }
+    @Bean
+    public WebClient userServiceWebClient(WebClient.Builder webClientBuilder){
+    return webClientBuilder.baseUrl("http://USER-SERVICE")
+                            .build();
+    }
+
+}
