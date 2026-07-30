@@ -11,13 +11,13 @@ This repository currently contains one deployable service (`activity-service`) i
 
 ```mermaid
 flowchart LR
-    Client[Client] --> Gateway[API Gateway\nTODO: external service]
-    Gateway --> Activity[activity-service]
-    Activity --> Mongo[(MongoDB)]
-    Activity --> Rabbit[(RabbitMQ)]
-    Activity --> UserService[USER-SERVICE\n/api/users/{userId}/validate]
-    Activity --> Eureka[Eureka Server]
-    Activity --> Config[Config Server]
+    Client["Client"] --> Gateway["API Gateway<br>TODO: external service"]
+    Gateway --> Activity["activity-service"]
+    Activity --> Mongo[("MongoDB")]
+    Activity --> Rabbit[("RabbitMQ")]
+    Activity --> UserService["USER-SERVICE<br>/api/users/:userId/validate"]
+    Activity --> Eureka["Eureka Server"]
+    Activity --> Config["Config Server"]
 ```
 
 ## Tech Stack
